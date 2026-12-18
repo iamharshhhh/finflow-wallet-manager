@@ -71,7 +71,27 @@ const upsertBudget = async (req, res, next) => {
   }
 };
 
+// DELETE /api/budgets/:id
+const deleteBudget = async (req, res, next) => {
+  try {
+    const budget = await Budget.findByIdAndDelete(req.params.id);
+
+    if (!budget) {
+      return next(createError('Budget not found', 404));
+    }
+
+    res.json({
+      success: true,
+      message: 'Budget deleted successfully',
+      data: budget,
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
 module.exports = {
   getBudgets,
   upsertBudget,
+  deleteBudget,
 };
